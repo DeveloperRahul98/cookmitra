@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "FridgeMeal",
-    "slug": "FridgeMeal",
+    "name": "CookMitra",
+    "slug": "CookMitra",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,21 +10,28 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#D4652E"
     },
     "ios": {
       "supportsTablet": true
     },
     "android": {
+      "package": "com.cookmitra.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#D4652E"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6ebd33aa-0e0e-4ff6-b1ed-b0781147b4ff"
+      }
+    },
+    "owner": "rahulesh2898"
   }
 }

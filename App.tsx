@@ -1,20 +1,33 @@
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import AppNavigator from './src/navigation/AppNavigator';
+import { ThemeProvider, useTheme } from './src/contexts/ThemeContext';
+import { GamificationProvider, useGamification } from './src/contexts/GamificationContext';
+import Toast from './src/components/Toast';
+import CelebrationOverlay from './src/components/CelebrationOverlay';
 
-export default function App() {
+function AppContent() {
+  const { isDarkMode } = useTheme();
+  const { currentToast, dismissToast, celebrationType, clearCelebration } = useGamification();
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <>
+      <StatusBar style={isDarkMode ? 'light' : 'dark'} />
+      <AppNavigator />
+      <Toast toast={currentToast} onDismiss={dismissToast} />
+      <CelebrationOverlay type={celebrationType} onComplete={clearCelebration} />
+    </>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <ThemeProvider>
+        <GamificationProvider>
+          <AppContent />
+        </GamificationProvider>
+      </ThemeProvider>
+    </SafeAreaProvider>
+  );
+}
